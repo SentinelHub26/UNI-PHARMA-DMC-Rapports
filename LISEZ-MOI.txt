@@ -1,0 +1,75 @@
+UNI PHARMA DMC – APPLICATION DU DÉLÉGUÉ MÉDICAL
+PRODUITS MÉDICAUX NON MÉDICAMENTEUX
+(dispositifs, consommables, réactifs et tests, équipements, instruments, hygiène, parapharmacie)
+===============================================================================================
+
+Cette application est une copie de l'application UNI PHARMA DM (médicaments), adaptée aux
+produits non médicamenteux. Elle fonctionne sans Claude, sur Android et iPhone, hors connexion
+après la première ouverture. Elle est totalement séparée de l'application des médicaments :
+ses données, ses codes et son Google Sheets sont les siens.
+
+CE QUI CHANGE PAR RAPPORT À L'APPLICATION DES MÉDICAMENTS
+--------------------------------------------------------
+- Fiche produit : type de produit, fabricant / marque, référence fabricant, description
+  technique, catégorie (pansements, injection-perfusion, EPI, réactifs, appareils…),
+  présentation (unité, boîte, kit, rouleau…), spécifications (taille, calibre, volume),
+  « date de péremption applicable ? » (Non pour les équipements et instruments).
+- Échantillons / démo : N° de lot OU de série, prêt pour démonstration et retour de
+  démonstration (le stock en tient compte), alerte si une unité prêtée n'est pas revenue
+  après 30 jours, pas d'alerte de péremption pour les produits sans péremption.
+- Activités : démonstration, formation des utilisateurs, installation / mise en service,
+  essai du produit en service, suivi après-vente. Démonstrations, formations et essais
+  comptent comme présentations du produit.
+- Listes adaptées : fonctions (technicien biomédical, chef de bloc, responsable des achats…),
+  services, catégories de structure, objections et besoins avec leurs réponses conseillées.
+- Rapports : tableau « Par type de produit », indicateurs « Unités prêtées en démo » et
+  « Formations · installations », également envoyés au Google Sheets.
+- « Prescripteur » = professionnel qui prescrit, recommande, achète ou utilise le produit.
+
+1. CRÉER LE GOOGLE SHEETS DE L'ADMINISTRATEUR (une seule fois)
+--------------------------------------------------------------
+  a. Créer un NOUVEAU Google Sheets (ne pas réutiliser celui des médicaments),
+     par exemple « UNI PHARMA DMC – Rapports ».
+  b. Extensions > Apps Script : effacer le contenu, coller tout le fichier
+     « Script_Google_Sheets_UNI_PHARMA_DMC_v1.txt », enregistrer.
+  c. Choisir la fonction « testerEmail » puis « Exécuter » et accepter les autorisations.
+  d. Déployer > Nouveau déploiement > type « Application Web »
+     Exécuter en tant que : Moi · Qui a accès : Tout le monde > Déployer.
+  e. Copier l'adresse qui se termine par /exec.
+
+2. METTRE L'APPLICATION EN LIGNE
+--------------------------------
+  a. Sur GitHub, créer un nouveau dépôt public, par exemple « uni-pharma-dmc ».
+  b. « uploading an existing file » : glisser TOUT le contenu de ce dossier
+     (index.html, config.js, sw.js, manifest.webmanifest, les .js, les .png et le dossier fonts).
+  c. Ouvrir config.js sur GitHub (crayon « Edit ») et coller l'adresse /exec entre les
+     apostrophes :  window.DMC_URL = 'https://script.google.com/macros/s/…/exec';
+     puis « Commit changes ».
+  d. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+     Adresse obtenue, du type : https://VOTRE-NOM.github.io/uni-pharma-dmc/
+
+3. CODES
+--------
+  Les codes de départ sont communiqués séparément (ne pas les écrire dans le dépôt).
+  Dès la première connexion, l'administrateur peut, dans l'onglet Plus :
+  changer le code administrateur, changer le code d'accès commun, créer un code
+  personnel pour chaque délégué et désactiver le code commun.
+
+4. INSTALLER SUR LE TÉLÉPHONE
+-----------------------------
+  Android (Chrome) : ouvrir le lien > menu ⋮ > « Installer l'application ».
+  iPhone (Safari)  : ouvrir le lien > Partager > « Sur l'écran d'accueil ».
+  Un délégué qui suit les deux gammes peut installer les deux applications :
+  elles ne partagent ni données ni codes.
+
+5. METTRE À JOUR L'APPLICATION
+------------------------------
+  Remplacer index.html sur le site et, dans sw.js, changer
+     const CACHE = 'unipharma-dmc-v1';  en  'unipharma-dmc-v2'  (puis v3, etc.)
+  Les données saisies sont conservées.
+
+6. SAUVEGARDES
+--------------
+  Chaque soumission du rapport hebdomadaire garde une sauvegarde complète en ligne
+  (restaurable par l'administrateur). Onglet Plus > « Sauvegarder mes données » crée
+  en plus un fichier à garder.
