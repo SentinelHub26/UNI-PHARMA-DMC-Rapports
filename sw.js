@@ -1,6 +1,6 @@
 // Fonctionnement hors connexion. Réseau d'abord : la dernière version est toujours prise
 // quand il y a du réseau ; la copie gardée sur le téléphone sert seulement hors connexion.
-const CACHE = 'unipharma-dmc-v3';
+const CACHE = 'unipharma-dmc-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './config.js', './xlsx.full.min.js', './jspdf.umd.min.js', './jspdf.plugin.autotable.min.js',
   './icon-192-v4.png', './icon-512-v4.png', './icon-maskable-512-v4.png', './apple-touch-icon-v4.png',
   './fonts/hk-300.woff2', './fonts/hk-400.woff2', './fonts/hk-600.woff2', './fonts/hk-800.woff2'];
